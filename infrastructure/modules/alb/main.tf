@@ -3,7 +3,7 @@ resource "aws_lb" "project-alb" {
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.http-https-access.id]
-  subnets            = [var.subnet1_id.id, var.subnet2_id.id]
+  subnets            = [var.subnet1-id, var.subnet2-id]
 
   enable_deletion_protection = true
 }
@@ -12,7 +12,7 @@ resource "aws_lb_target_group" "project-tg" {
   name        = "${var.project-name}-tg"
   port        = 80
   protocol    = "HTTP"
-  vpc_id      = var.project-vpc.id
+  vpc_id      = var.project-vpc
   target_type = "ip"
 }
 

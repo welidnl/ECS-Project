@@ -19,6 +19,6 @@ variable "image_tag" {
   default = "latest"
 }
 
-variable "execution_role_arn" {
+variable "ecr_repository_url" {
   type = string
 }

@@ -34,8 +34,8 @@ resource "aws_route_table" "project-rt" {
   vpc_id = aws_vpc.project-vpc.id
 
   route {
-    cidr_block = var.rt-cidr_block.id
-    gateway_id = aws_internet_gateway.id
+    cidr_block = var.rt-cidr_block
+    gateway_id = aws_internet_gateway.project-igw.id
   }
 
   tags = {
@@ -45,12 +45,12 @@ resource "aws_route_table" "project-rt" {
 
 resource "aws_route_table_association" "rt_subnet1_assoc" {
   subnet_id      = aws_subnet.public-subnet1.id
-  route_table_id = aws_route_table.tf_rt.id
+  route_table_id = aws_route_table.project-rt.id
 }
 
 resource "aws_route_table_association" "rt_subnet2_assoc" {
   subnet_id      = aws_subnet.public-subnet2.id
-  route_table_id = aws_route_table.tf_rt.id
+  route_table_id = aws_route_table.project-rt.id
 }
 
 

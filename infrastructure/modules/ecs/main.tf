@@ -25,7 +25,7 @@ resource "aws_ecs_task_definition" "project-task-definition" {
   container_definitions = jsonencode([
     {
       name      = "genea-app"
-      image     = "${aws_ecr_repository.project-ecr.repository_url}:${image_tag}"
+      image     = "${var.ecr_repository_url}:${var.image_tag}"
       cpu       = 1024
       memory    = 3072
       essential = true
