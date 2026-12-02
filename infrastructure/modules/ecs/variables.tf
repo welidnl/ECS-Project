@@ -1,5 +1,24 @@
 variable "project-name" {
-  type = string
-  default = "ecs-project-genea"
+  type        = string
+  default     = "ecs-project-genea"
   description = "Name of the project used to tag resources"
+}
+
+variable "aws_ecr_repository" {
+  type        = string
+  description = "Defining the ECR"
+}
+
+variable "execution_role_arn" {
+  type        = string
+  description = "ARN of the ECS task execution role"
+}
+
+variable "image_tag" {
+  type    = string
+  default = "latest"
+}
+
+variable "execution_role_arn" {
+  type = string
 }

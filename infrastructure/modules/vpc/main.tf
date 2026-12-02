@@ -26,3 +26,32 @@ resource "aws_subnet" "public-subnet2" {
   }
 }
 
+resource "aws_internet_gateway" "project-igw" {
+  vpc_id = aws_vpc.project-vpc.id
+}
+
+resource "aws_route_table" "project-rt" {
+  vpc_id = aws_vpc.project-vpc.id
+
+  route {
+    cidr_block = var.rt-cidr_block.id
+    gateway_id = aws_internet_gateway.id
+  }
+
+  tags = {
+    name = "${var.project-name}-rt"
+  }
+}
+
+resource "aws_route_table_association" "rt_subnet1_assoc" {
+  subnet_id      = aws_subnet.public-subnet1.id
+  route_table_id = aws_route_table.tf_rt.id
+}
+
+resource "aws_route_table_association" "rt_subnet2_assoc" {
+  subnet_id      = aws_subnet.public-subnet2.id
+  route_table_id = aws_route_table.tf_rt.id
+}
+
+
+
