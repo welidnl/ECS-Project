@@ -1,4 +1,4 @@
-var Gedcom = (function() {
+var Gedcom = (function () {
     // Constructor
     function Gedcom() {
         gedcom = this;
@@ -13,7 +13,7 @@ var Gedcom = (function() {
     // Public methods
 
     // Parse a GEDCOM file into a javascript object
-    Gedcom.prototype.parse = function(data) {
+    Gedcom.prototype.parse = function (data) {
         if (!data) {
             this.data = [];
             return;
@@ -32,7 +32,7 @@ var Gedcom = (function() {
             Todo: Use this instead of below when Firefox finally fixes their RegExp engine.
             .map(row => row.match(regex2).groups) // Parse items
             */
-            .map(function(row) {
+            .map(function (row) {
                 var match = row.match(regex2); // Parse items
                 return {
                     level: match[1],
@@ -42,7 +42,7 @@ var Gedcom = (function() {
                     invalid: match[5]
                 };
             })
-            .reduce(function(rows, item) {
+            .reduce(function (rows, item) {
                 // Preprocess data in order to include all lines that are not in valid GEDCOM format, by concatenating their value to the previous line. Also process CONC and CONT tags.
                 if (item.tag == "CONC") {
                     rows[rows.length - 1].value += item.value;
@@ -55,26 +55,26 @@ var Gedcom = (function() {
                 }
                 return rows;
             }, [])
-            .map(function(item) // Clean up items
-                {
-                    var temp = {};
-                    temp.level = parseInt(item.level);
-                    if (item.pointer) {
-                        temp.pointer = item.pointer.trim();
-                    }
-                    if (item.tag) {
-                        temp.tag = item.tag.trim().toUpperCase();
-                    }
-                    if (item.value) {
-                        temp.value = item.value;
-                    }
-                    if (!temp.items) {
-                        temp.items = [];
-                    }
-                    return temp;
-                });
+            .map(function (item) // Clean up items
+            {
+                var temp = {};
+                temp.level = parseInt(item.level);
+                if (item.pointer) {
+                    temp.pointer = item.pointer.trim();
+                }
+                if (item.tag) {
+                    temp.tag = item.tag.trim().toUpperCase();
+                }
+                if (item.value) {
+                    temp.value = item.value;
+                }
+                if (!temp.items) {
+                    temp.items = [];
+                }
+                return temp;
+            });
         // Change array into multilevel tree of items
-        var dataTree = dataArray.map(function(item, i, rows) {
+        var dataTree = dataArray.map(function (item, i, rows) {
             // Add all immediate children to items
             for (var j = i + 1; j < rows.length; j++) {
                 if (item.level + 1 == rows[j].level) {
@@ -94,7 +94,7 @@ var Gedcom = (function() {
     }
 
     // Convert the javascript object containing family data into GEDCOM format
-    Gedcom.prototype.stringify = function() {
+    Gedcom.prototype.stringify = function () {
         var dataTree = this.data.slice(0);
         // Recursively loop over each item and add to data array
         var dataArray = [];
@@ -126,31 +126,32 @@ var Gedcom = (function() {
         return dataArray.join("\n");
     }
 
-    Gedcom.prototype.filename = function() {
+    Gedcom.prototype.filename = function () {
         var filename = "genea.app.ged";
         try {
             filename = this.data.find(item => item.tag == "HEAD").items.find(item => item.tag == "FILE").value;
         } catch {
 
-        }
+            /* ignore input */
+}
         return filename;
     }
 
     // Return the id of the first person in the GEDCOM file
-    Gedcom.prototype.firstPerson = function() {
+    Gedcom.prototype.firstPerson = function () {
         if (!this.data || this.data.length == 0) return null;
         return this.data.find(item => item.level == 0 && item.tag == "INDI").pointer;
     }
 
     // Return a list of every person in the GEDCOM file
-    Gedcom.prototype.getPersons = function() {
+    Gedcom.prototype.getPersons = function () {
         if (!this.data) return [];
         var persons = this.data.filter(item => item.level == 0 && item.tag == "INDI").map(item => gedcom.person(item.pointer));
         return persons;
     }
 
     // Return full details about person
-    Gedcom.prototype.person = function(id) {
+    Gedcom.prototype.person = function (id) {
         if (!this.data) return null;
         var person = this.data.find(item => item.level == 0 && item.pointer == id && item.tag == "INDI");
         if (person && person.items) {
@@ -174,41 +175,41 @@ var Gedcom = (function() {
     }
 
     // Create a new person
-    Gedcom.prototype.addPerson = function(givenName, surName, gender) {
+    Gedcom.prototype.addPerson = function (givenName, surName, gender) {
         var personId = "@I" + (this.data.filter(item => item.tag == "INDI").map(item => parseInt(item.pointer.replace(/[^\d]/g, ''))).reduce((a, b) => Math.max(a, b), []) + 1) + "@";
         this.data.push({
             "level": 0,
             "pointer": personId,
             "tag": "INDI",
             "items": [{
-                    "level": 1,
-                    "tag": "NAME",
-                    "value": givenName + " /" + surName + "/",
-                    "items": [{
-                            "level": 2,
-                            "tag": "SURN",
-                            "value": surName,
-                            "items": []
-                        },
-                        {
-                            "level": 2,
-                            "tag": "GIVN",
-                            "value": givenName,
-                            "items": []
-                        }
-                    ]
+                "level": 1,
+                "tag": "NAME",
+                "value": givenName + " /" + surName + "/",
+                "items": [{
+                    "level": 2,
+                    "tag": "SURN",
+                    "value": surName,
+                    "items": []
                 },
                 {
-                    "level": 1,
-                    "tag": "SEX",
-                    "value": gender
+                    "level": 2,
+                    "tag": "GIVN",
+                    "value": givenName,
+                    "items": []
                 }
+                ]
+            },
+            {
+                "level": 1,
+                "tag": "SEX",
+                "value": gender
+            }
             ]
         });
         return this.person(personId);
     }
 
-    Gedcom.prototype.addRelation = function(partner1Id, partner2Id) {
+    Gedcom.prototype.addRelation = function (partner1Id, partner2Id) {
         var relationId = "@F" + (this.data.filter(item => item.tag == "FAM").map(item => parseInt(item.pointer.replace(/[^\d]/g, ''))).reduce((a, b) => Math.max(a, b), []) + 1) + "@";
         var partner1 = this.person(partner1Id);
         var partner2 = this.person(partner2Id);
@@ -245,10 +246,10 @@ var Gedcom = (function() {
         return relationId;
     }
 
-    Gedcom.prototype.removeRelation = function(relationId) {
+    Gedcom.prototype.removeRelation = function (relationId) {
         var index = this.data.findIndex(fam => fam.tag == "FAM" && fam.pointer == relationId);
         this.data.splice(index, 1);
-        this.data.filter(item => item.tag == "INDI").forEach(function(item) {
+        this.data.filter(item => item.tag == "INDI").forEach(function (item) {
             var index = item.items.findIndex(fam => fam.tag == "FAMS" && fam.pointer == relationId);
             if (index >= 0) {
                 this.data.splice(index, 1);
@@ -256,16 +257,16 @@ var Gedcom = (function() {
         })
     }
 
-    Gedcom.prototype.addSibling = function(personId, siblingId) {
+    Gedcom.prototype.addSibling = function (personId, siblingId) {
         var relationId = this.data.find(fam => fam.tag == "FAM" && fam.items.find(member => member.tag == "CHIL" && member.value == personId)).pointer;
         this.addChild(relationId, siblingId);
 
     }
-    Gedcom.prototype.removeSibling = function(siblingId) {
+    Gedcom.prototype.removeSibling = function (siblingId) {
         this.removeChild(siblingId);
     }
 
-    Gedcom.prototype.addChild = function(relationId, childId) {
+    Gedcom.prototype.addChild = function (relationId, childId) {
         this.data.find(fam => fam.tag == "FAM" && fam.pointer == relationId).items.push({
             "level": 1,
             "tag": "CHIL",
@@ -277,14 +278,14 @@ var Gedcom = (function() {
             "value": relationId
         });
     }
-    Gedcom.prototype.removeChild = function(childId) {
-        this.data.filter(fam => fam.tag == "FAM").forEach(function(item) {
+    Gedcom.prototype.removeChild = function (childId) {
+        this.data.filter(fam => fam.tag == "FAM").forEach(function (item) {
             var index = item.items.findIndex(child => child.tag == "CHIL" && child.value == childId)
             if (index >= 0) {
                 item.items.splice(index, 1);
             }
         });
-        this.data.filter(item => item.tag == "INDI" && item.pointer == childId).forEach(function(item) {
+        this.data.filter(item => item.tag == "INDI" && item.pointer == childId).forEach(function (item) {
             var index = item.items.findIndex(fam => fam.tag == "FAMC");
             while (index >= 0) {
                 item.items.splice(index, 1);
@@ -294,7 +295,7 @@ var Gedcom = (function() {
     }
 
     // Query GEDCOM data and return details of relative
-    Gedcom.prototype.paternalgrandfather = function(id) {
+    Gedcom.prototype.paternalgrandfather = function (id) {
         try {
             var fatherId = gedcom.father(id).id;
             var paternalgrandfather = gedcom.father(fatherId).id;
@@ -304,7 +305,7 @@ var Gedcom = (function() {
             return {};
         }
     }
-    Gedcom.prototype.paternalgrandmother = function(id) {
+    Gedcom.prototype.paternalgrandmother = function (id) {
         try {
             var fatherId = gedcom.father(id).id;
             var paternalgrandmother = gedcom.mother(fatherId).id;
@@ -314,7 +315,7 @@ var Gedcom = (function() {
             return {};
         }
     }
-    Gedcom.prototype.maternalgrandfather = function(id) {
+    Gedcom.prototype.maternalgrandfather = function (id) {
         try {
             var motherId = gedcom.mother(id).id;
             var maternalgrandfather = gedcom.father(motherId).id;
@@ -324,7 +325,7 @@ var Gedcom = (function() {
             return {};
         }
     }
-    Gedcom.prototype.maternalgrandmother = function(id) {
+    Gedcom.prototype.maternalgrandmother = function (id) {
         try {
             var motherId = gedcom.mother(id).id;
             var maternalgrandmother = gedcom.mother(motherId).id;
@@ -334,7 +335,7 @@ var Gedcom = (function() {
             return {};
         }
     }
-    Gedcom.prototype.father = function(id) {
+    Gedcom.prototype.father = function (id) {
         try {
             var father = this.data.find(fam => fam.tag == "FAM" && fam.items.find(member => member.tag == "CHIL" && member.value == id)).items.find(member => member.tag == "HUSB");
             return gedcom.person(father.value);
@@ -343,7 +344,7 @@ var Gedcom = (function() {
             return {};
         }
     }
-    Gedcom.prototype.mother = function(id) {
+    Gedcom.prototype.mother = function (id) {
         try {
             var mother = this.data.find(fam => fam.tag == "FAM" && fam.items.find(member => member.tag == "CHIL" && member.value == id)).items.find(member => member.tag == "WIFE");
             return gedcom.person(mother.value);
@@ -352,7 +353,7 @@ var Gedcom = (function() {
             return {};
         }
     }
-    Gedcom.prototype.siblings = function(id) {
+    Gedcom.prototype.siblings = function (id) {
         try {
             var siblings = this.data.find(fam => fam.tag == "FAM" && fam.items.find(member => member.tag == "CHIL" && member.value == id)).items.filter(member => member.tag == "CHIL" && member.value != id);
             return siblings.map(sibling => gedcom.person(sibling.value));
@@ -361,9 +362,9 @@ var Gedcom = (function() {
             return [];
         }
     }
-    Gedcom.prototype.relations = function(id) {
+    Gedcom.prototype.relations = function (id) {
         try {
-            return this.data.filter(fam => fam.tag == "FAM" && fam.items.find(member => (member.tag == "HUSB" || member.tag == "WIFE") && member.value == id)).map(function(fam) {
+            return this.data.filter(fam => fam.tag == "FAM" && fam.items.find(member => (member.tag == "HUSB" || member.tag == "WIFE") && member.value == id)).map(function (fam) {
                 var partner = fam.items.find(member => (member.tag == "HUSB" || member.tag == "WIFE") && member.value != id);
                 var children = fam.items.filter(member => (member.tag == "CHIL"));
                 var output = {};

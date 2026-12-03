@@ -147,7 +147,7 @@ Vue.component('new-person', {
         create: function () {
             var newPerson = stamboom.addPerson(this.newPerson.givenName, this.newPerson.surName, this.newPerson.sex);
             if (this.newPerson.type == "parent") {
-                var relationId = null;
+                let relationId;
                 if (stamboom.getParents(this.person.id).length == 0) {
                     // Mock relation in order to get a FAM record
                     relationId = stamboom.addRelation(newPerson.id);
@@ -179,7 +179,7 @@ Vue.component('new-person', {
         },
         link: function () {
             if (this.newPerson.type == "parent") {
-                var relationId = null;
+                let relationId;
                 if (stamboom.getParents(this.person.id).length == 0) {
                     // Mock relation in order to get a FAM record
                     relationId = stamboom.addRelation(this.newPerson.person.id);

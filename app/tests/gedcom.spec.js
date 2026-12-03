@@ -20,7 +20,7 @@ eval(tagsCode);
 eval(gedcomCode);
 
 describe('GEDCOM 5.5.5 Grammar Rules', () => {
-  
+
   describe('Line Structure', () => {
     test('should parse valid level-tag-value structure', () => {
       const gedcom = new Gedcom();
@@ -168,6 +168,8 @@ describe('GEDCOM 5.5.5 Grammar Rules', () => {
       gedcom.parse(data);
       const person = gedcom.data.find(item => item.tag === 'INDI');
       const note = person.items.find(item => item.tag === 'NOTE');
+      expect(note).toBeDefined();
+      expect(note.value).toBe('Note with trailing space ');
       // Note: This test may fail if trailing spaces are stripped during parsing
       // The GEDCOM 5.5.5 spec requires preserving them
     });
@@ -589,13 +591,13 @@ describe('GEDCOM 5.5.5 Grammar Rules', () => {
       const person1 = gedcom.addPerson('John', 'Doe', 'M');
       const person2 = gedcom.addPerson('Jane', 'Smith', 'F');
       const relationId = gedcom.addRelation(person1.id, person2.id);
-      
+
       const person1Record = gedcom.data.find(item => item.pointer === person1.id);
       const person2Record = gedcom.data.find(item => item.pointer === person2.id);
-      
+
       const fams1 = person1Record.items.find(item => item.tag === 'FAMS');
       const fams2 = person2Record.items.find(item => item.tag === 'FAMS');
-      
+
       expect(fams1.value).toBe(relationId);
       expect(fams2.value).toBe(relationId);
     });
@@ -608,11 +610,11 @@ describe('GEDCOM 5.5.5 Grammar Rules', () => {
       const child = gedcom.addPerson('Junior', 'Doe', 'M');
       const relationId = gedcom.addRelation(person1.id, person2.id);
       gedcom.addChild(relationId, child.id);
-      
+
       const family = gedcom.data.find(item => item.pointer === relationId);
       const chilRecord = family.items.find(item => item.tag === 'CHIL');
       expect(chilRecord.value).toBe(child.id);
-      
+
       const childRecord = gedcom.data.find(item => item.pointer === child.id);
       const famc = childRecord.items.find(item => item.tag === 'FAMC');
       expect(famc.value).toBe(relationId);

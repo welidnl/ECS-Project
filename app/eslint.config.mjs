@@ -44,4 +44,9 @@ export default defineConfig([
       },
     },
   },
+
+  {
+    files: ["**/js/gedcom.js", "**/js/tags.js"],
+    rules: { "no-redeclare": ["error", { builtinGlobals: false }] },
+  },
 ]);
