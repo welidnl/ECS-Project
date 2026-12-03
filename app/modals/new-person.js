@@ -106,24 +106,24 @@ Vue.component('new-person', {
         </div>
     `,
     props: ["person"],
-    data: function() {
+    data: function () {
         return {
             newPerson: {}
         }
     },
     watch: {
         newPerson: {
-            handler: function(val, oldVal) {
+            handler: function (val, _oldVal) {
                 if (val.action == "link") {
                     var data = this.newPerson;
-                    window.setTimeout(function() {
+                    window.setTimeout(function () {
                         M.Autocomplete.init(document.querySelector('#existingPerson'), {
-                            data: (function() {
+                            data: (function () {
                                 var persons = stamboom.getPersons();
                                 persons = Object.fromEntries(persons.map(person => [person.caption]));
                                 return persons;
                             })(),
-                            onAutocomplete: function(selection) {
+                            onAutocomplete: function (selection) {
                                 var person = stamboom.getPersons().find(person => person.caption == selection);
                                 data.person = person;
                             }
@@ -135,16 +135,16 @@ Vue.component('new-person', {
         }
     },
     methods: {
-        open: function() {
+        open: function () {
             var that = this;
             var modal = M.Modal.init(document.querySelector("#modalNewPerson"), {
-                "onCloseEnd": function() {
+                "onCloseEnd": function () {
                     that.newPerson = {};
                 }
             });
             modal.open();
         },
-        create: function() {
+        create: function () {
             var newPerson = stamboom.addPerson(this.newPerson.givenName, this.newPerson.surName, this.newPerson.sex);
             if (this.newPerson.type == "parent") {
                 var relationId = null;
@@ -177,7 +177,7 @@ Vue.component('new-person', {
             // Force update
             stamboom.select(this.person.id);
         },
-        link: function() {
+        link: function () {
             if (this.newPerson.type == "parent") {
                 var relationId = null;
                 if (stamboom.getParents(this.person.id).length == 0) {
@@ -210,10 +210,10 @@ Vue.component('new-person', {
             stamboom.select(this.person.id);
         },
 
-        relations: function() {
+        relations: function () {
             return stamboom.getRelations(this.person.id);
         },
-        parents: function() {
+        parents: function () {
             return stamboom.getParents(this.person.id);
         }
 

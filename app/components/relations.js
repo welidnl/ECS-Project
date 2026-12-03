@@ -109,7 +109,7 @@ Vue.component('relations', {
         </div>
     `,
     props: ["person"],
-    data: function() {
+    data: function () {
         return {
             modalAdd: {},
             relationshipFinderQuery: '',
@@ -121,17 +121,17 @@ Vue.component('relations', {
     },
     watch: {
         modalAdd: {
-            handler: function(val, oldVal) {
+            handler: function (val, _oldVal) {
                 if (val.action == "link") {
                     var data = this.modalAdd;
-                    window.setTimeout(function() {
+                    window.setTimeout(function () {
                         M.Autocomplete.init(document.querySelector('#existingPerson'), {
-                            data: (function() {
+                            data: (function () {
                                 var persons = stamboom.getPersons();
                                 persons = Object.fromEntries(persons.map(person => [person.caption]));
                                 return persons;
                             })(),
-                            onAutocomplete: function(selection) {
+                            onAutocomplete: function (selection) {
                                 var person = stamboom.getPersons().find(person => person.caption == selection);
                                 data.person = person;
                             }
@@ -141,7 +141,7 @@ Vue.component('relations', {
             },
             deep: true
         },
-        relationshipFinderQuery: function(newVal) {
+        relationshipFinderQuery: function (newVal) {
             if (!newVal || newVal.trim() === '') {
                 this.showRelationshipSuggestions = false;
                 this.filteredPersons = [];
@@ -149,34 +149,34 @@ Vue.component('relations', {
         }
     },
     methods: {
-        updateRelationshipSuggestions: function() {
+        updateRelationshipSuggestions: function () {
             const query = this.relationshipFinderQuery.toLowerCase().trim();
             if (query === '') {
                 this.filteredPersons = [];
                 this.showRelationshipSuggestions = false;
                 return;
             }
-            
+
             const allPersons = stamboom.getPersons();
             this.filteredPersons = allPersons
                 .filter(p => p.id !== this.person.id && p.caption.toLowerCase().includes(query))
                 .slice(0, 10); // Limit to 10 suggestions
             this.showRelationshipSuggestions = true;
         },
-        
-        findRelationshipPath: function(targetId) {
+
+        findRelationshipPath: function (targetId) {
             this.showRelationshipSuggestions = false;
             const targetPerson = stamboom.getPersons().find(p => p.id === targetId);
             if (!targetPerson) {
                 this.relationshipPath = [];
                 return;
             }
-            
+
             this.relationshipFinderQuery = targetPerson.caption;
-            
+
             // BFS to find shortest path between current person and target
             const path = this.findShortestPath(this.person.id, targetId);
-            
+
             if (path && path.length > 0) {
                 // Build detailed relationship path
                 this.relationshipPath = this.buildRelationshipPath(path);
@@ -186,47 +186,47 @@ Vue.component('relations', {
                 this.relationshipSummary = null;
             }
         },
-        
-        findShortestPath: function(startId, endId) {
+
+        findShortestPath: function (startId, endId) {
             if (startId === endId) {
                 return [startId];
             }
-            
+
             const visited = new Set();
             const queue = [[startId]];
             visited.add(startId);
-            
+
             while (queue.length > 0) {
                 const path = queue.shift();
                 const currentId = path[path.length - 1];
-                
+
                 // Get all related persons (parents, children, spouses)
                 const related = this.getRelatedPersons(currentId);
-                
+
                 for (const relatedId of related) {
                     if (relatedId === endId) {
                         return [...path, endId];
                     }
-                    
+
                     if (!visited.has(relatedId)) {
                         visited.add(relatedId);
                         queue.push([...path, relatedId]);
                     }
                 }
             }
-            
+
             return null; // No path found
         },
-        
-        getRelatedPersons: function(personId) {
+
+        getRelatedPersons: function (personId) {
             const related = [];
-            
+
             // Get parents
             const father = stamboom.father(personId);
             const mother = stamboom.mother(personId);
             if (father && father.id) related.push(father.id);
             if (mother && mother.id) related.push(mother.id);
-            
+
             // Get spouses/partners
             const relations = stamboom.relations(personId);
             relations.forEach(rel => {
@@ -234,7 +234,7 @@ Vue.component('relations', {
                     related.push(rel.partner.id);
                 }
             });
-            
+
             // Get children
             relations.forEach(rel => {
                 if (rel.children) {
@@ -243,39 +243,39 @@ Vue.component('relations', {
                     });
                 }
             });
-            
+
             // Get siblings
             const siblings = stamboom.siblings(personId);
             siblings.forEach(sib => {
                 if (sib.id) related.push(sib.id);
             });
-            
+
             return related;
         },
-        
-        buildRelationshipPath: function(idPath) {
+
+        buildRelationshipPath: function (idPath) {
             const path = [];
-            
+
             for (let i = 0; i < idPath.length; i++) {
                 const currentId = idPath[i];
                 const person = stamboom.person(currentId);
-                
+
                 let relationship = null;
                 if (i < idPath.length - 1) {
                     const nextId = idPath[i + 1];
                     relationship = this.describeRelationship(currentId, nextId);
                 }
-                
+
                 path.push({
                     person: person,
                     relationship: relationship
                 });
             }
-            
+
             return path;
         },
-        
-        describeRelationship: function(personId1, personId2) {
+
+        describeRelationship: function (personId1, personId2) {
             // Check if person2 is parent of person1
             const father = stamboom.father(personId1);
             const mother = stamboom.mother(personId1);
@@ -285,7 +285,7 @@ Vue.component('relations', {
             if (mother && mother.id === personId2) {
                 return "is the mother of";
             }
-            
+
             // Check if person2 is child of person1
             const relations = stamboom.relations(personId1);
             for (const rel of relations) {
@@ -297,14 +297,14 @@ Vue.component('relations', {
                     }
                 }
             }
-            
+
             // Check if person2 is spouse/partner of person1
             for (const rel of relations) {
                 if (rel.partner && rel.partner.id === personId2) {
                     return "is the spouse/partner of";
                 }
             }
-            
+
             // Check if person2 is sibling of person1
             const siblings = stamboom.siblings(personId1);
             for (const sib of siblings) {
@@ -312,42 +312,42 @@ Vue.component('relations', {
                     return "is the sibling of";
                 }
             }
-            
+
             return "is related to";
         },
-        
-        generateRelationshipSummary: function(path) {
+
+        generateRelationshipSummary: function (path) {
             if (!path || path.length < 2) return null;
-            
+
             const start = path[0].person.name || 'Person';
             const end = path[path.length - 1].person.name || 'Person';
             const distance = path.length - 1;
-            
+
             if (distance === 1) {
                 return `${start} ${path[0].relationship} ${end} (direct relationship)`;
             } else {
                 return `${start} and ${end} are ${distance} step(s) apart in the family tree`;
             }
         },
-        
-        addPerson: function() {
+
+        addPerson: function () {
             this.$parent.$refs.modalNewPerson.open();
         },
-        unlinkChild: function(childId) {
+        unlinkChild: function (childId) {
             if (window.confirm("Confirm you want to remove this child from the relation.")) {
                 stamboom.removeChild(childId);
                 // Force update
                 stamboom.select(this.person.id);
             }
         },
-        unlinkPartner: function(relationId) {
+        unlinkPartner: function (relationId) {
             if (window.confirm("Confirm you want to remove this relation.")) {
                 stamboom.removeRelation(relationId);
                 // Force update
                 stamboom.select(this.person.id);
             }
         },
-        openPerson: function(id) {
+        openPerson: function (id) {
             stamboom.select(id);
         }
     }

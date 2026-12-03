@@ -91,7 +91,7 @@ Vue.component('personaldetails', {
         </div>
     `,
     props: ["person"],
-    data: function() {
+    data: function () {
         return {
             advancedModeState: false,
             modalEditPersonalDetail: {}
@@ -105,7 +105,7 @@ Vue.component('personaldetails', {
             set(state) {
                 if (state == true) {
                     this.advancedModeState = true;
-                    window.setTimeout(function() { M.AutoInit(); }, 200);
+                    window.setTimeout(function () { M.AutoInit(); }, 200);
                 } else {
                     this.advancedModeState = false;
                 }
@@ -113,23 +113,23 @@ Vue.component('personaldetails', {
         }
     },
     methods: {
-        addItem: function(item) {
+        addItem: function (item) {
             // Helper function to create item structure
             const createItem = (tag, items = []) => {
                 return { 'level': 1, 'tag': tag, 'value': '', 'items': items };
             };
-            
+
             const createSubItem = (tag, value = '') => {
                 return { 'level': 2, 'tag': tag, 'value': value, 'items': [] };
             };
-            
+
             // Events with DATE and PLAC
             const eventWithDatePlace = ['BIRTH', 'DEATH', 'BURIAL', 'BAPM', 'CHR', 'CENS', 'CREM', 'GRAD', 'EMIG', 'IMMI', 'NATU'];
             // Events with only DATE
             const eventWithDateOnly = ['RETI', 'PROB', 'WILL'];
             // Simple attributes (no children)
             const simpleAttributes = ['OCCU', 'EDUC', 'RELI', 'NATI', 'CAST', 'DSCR', 'NICK', 'IDNO', 'SSN'];
-            
+
             // Map item name to tag (if different)
             const tagMap = {
                 'BIRTH': 'BIRT',
@@ -138,9 +138,9 @@ Vue.component('personaldetails', {
                 'NOTES': 'NOTE',
                 'TEXT': 'TEXT'
             };
-            
+
             const tag = tagMap[item] || item;
-            
+
             if (item === "NAME") {
                 this.person.items.push(createItem('NAME', [
                     createSubItem('GIVN'),
@@ -168,7 +168,7 @@ Vue.component('personaldetails', {
                 this.advancedMode = true;
                 this.person.items.push(createItem(''));
                 var rootField = this.$children[0];
-                window.setTimeout(function() { rootField.$children[rootField.$children.length - 1].editItem(); }, 200);
+                window.setTimeout(function () { rootField.$children[rootField.$children.length - 1].editItem(); }, 200);
             }
         }
     }
@@ -340,19 +340,19 @@ Vue.component('personaldetails-item', {
         </div>
     `,
     props: ["detail", "index", "mode", "level"],
-    data: function() {
+    data: function () {
         return {
             id: Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15),
             edit: false
         }
     },
     methods: {
-        focus: function(id) {
-            window.setTimeout(function() {
+        focus: function (id) {
+            window.setTimeout(function () {
                 document.getElementById(id).focus();
             }, 100)
         },
-        parseHtml: function(html) {
+        parseHtml: function (html) {
             var temp = document.createElement("span");
             temp.innerHTML = html;
             temp.childNodes.forEach(function parseHtmlChild(node) {
@@ -364,14 +364,14 @@ Vue.component('personaldetails-item', {
                     }
                 }
                 if (node.style) {
-                    Array.from(node.style).forEach(function(key, value) {
+                    Array.from(node.style).forEach(function (key, _value) {
                         if (!["color", "background-color", "font-weight"].includes(key)) {
                             node.style[key] = null;
                         }
                     })
                 }
                 if (node.attributes) {
-                    Array.from(node.attributes).forEach(function(key, value) {
+                    Array.from(node.attributes).forEach(function (key, _value) {
                         if (!["style"].includes(key)) {
                             node[key] = null;
                         }
@@ -381,39 +381,39 @@ Vue.component('personaldetails-item', {
             });
             return temp.innerHTML;
         },
-        addItem: function() {
+        addItem: function () {
             this.detail.items.push({ 'level': this.detail.level + 1, 'tag': '', 'value': '', 'items': [] });
             var main = this.$parent;
             while (main.$options.name != "personaldetails") {
                 main = main.$parent;
             }
             main.modalEditPersonalDetail = this.detail.items[this.detail.items.length - 1];
-            var modal = M.Modal.init(document.querySelector("#modalEditPersonalDetail"), { "onCloseEnd": function() { M.FloatingActionButton.init(document.querySelectorAll('.fixed-action-btn')); } });
+            var modal = M.Modal.init(document.querySelector("#modalEditPersonalDetail"), { "onCloseEnd": function () { M.FloatingActionButton.init(document.querySelectorAll('.fixed-action-btn')); } });
             modal.open();
         },
-        editItem: function() {
+        editItem: function () {
             var main = this.$parent;
             while (main.$options.name != "personaldetails") {
                 main = main.$parent;
             }
             main.modalEditPersonalDetail = this.detail;
-            var modal = M.Modal.init(document.querySelector("#modalEditPersonalDetail"), { "onCloseEnd": function() { M.FloatingActionButton.init(document.querySelectorAll('.fixed-action-btn')); } });
+            var modal = M.Modal.init(document.querySelector("#modalEditPersonalDetail"), { "onCloseEnd": function () { M.FloatingActionButton.init(document.querySelectorAll('.fixed-action-btn')); } });
             modal.open();
         },
-        deleteItem: function() {
+        deleteItem: function () {
             if (window.confirm("Confirm you want to remove this item.")) {
                 this.$parent.items.splice(this.index, 1);
             }
         },
-        upItem: function() {
+        upItem: function () {
             var item = this.$parent.items.splice(this.index, 1);
             this.$parent.items.splice(this.index - 1, 0, item[0]);
         },
-        downItem: function() {
+        downItem: function () {
             var item = this.$parent.items.splice(this.index, 1);
             this.$parent.items.splice(this.index + 1, 0, item[0]);
         },
-        tag: function(tag) {
+        tag: function (tag) {
             // From tags.js
             return (tags[tag] || {
                 name: tag,
