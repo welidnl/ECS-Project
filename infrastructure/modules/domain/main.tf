@@ -1,4 +1,4 @@
-resource "aws_acm_certificate" "project_cert" {
+resource "aws_acm_certificate" "acm-certificate" {
   domain_name       = var.domain_name
   validation_method = "DNS"
 
@@ -24,7 +24,7 @@ resource "aws_route53_record" "r53_record" {
 
 resource "aws_route53_record" "validation_method" {
   for_each = {
-    for dvo in aws_acm_certificate.project_cert.domain_validation_options : dvo.domain_name => {
+    for dvo in aws_acm_certificate.acm-certificate.domain_validation_options : dvo.domain_name => {
       name   = dvo.resource_record_name
       record = dvo.resource_record_value
       type   = dvo.resource_record_type
@@ -40,6 +40,6 @@ resource "aws_route53_record" "validation_method" {
 }
 
 resource "aws_acm_certificate_validation" "cert_validation" {
-  certificate_arn         = aws_acm_certificate.project_cert.arn
+  certificate_arn         = aws_acm_certificate.acm-certificate.arn
   validation_record_fqdns = [for record in aws_route53_record.validation_method : record.fqdn]
 }

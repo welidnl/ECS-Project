@@ -1,4 +1,4 @@
-resource "aws_lb" "project-alb" {
+resource "aws_lb" "application-lb" {
   name               = "${var.project-name}-alb"
   internal           = false
   load_balancer_type = "application"
@@ -8,41 +8,41 @@ resource "aws_lb" "project-alb" {
   enable_deletion_protection = true
 }
 
-resource "aws_lb_target_group" "project-tg" {
+resource "aws_lb_target_group" "target-group" {
   name        = "${var.project-name}-tg"
   port        = 80
   protocol    = "HTTP"
-  vpc_id      = var.project-vpc
+  vpc_id      = var.vpc
   target_type = "ip"
 }
 
 resource "aws_lb_listener" "http" {
-  load_balancer_arn = aws_lb.project-alb.arn
+  load_balancer_arn = aws_lb.application-lb.arn
   port              = "80"
   protocol          = "HTTP"
   certificate_arn   = var.aws_acm_certificate
 
   default_action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.project-tg.arn
+    target_group_arn = aws_lb_target_group.target-group.arn
   }
 }
 
 resource "aws_lb_listener" "https" {
-  load_balancer_arn = aws_lb.project-alb.arn
+  load_balancer_arn = aws_lb.application-lb.arn
   port              = "443"
   protocol          = "HTTPS"
   certificate_arn   = var.aws_acm_certificate
 
   default_action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.project-tg.arn
+    target_group_arn = aws_lb_target_group.target-group.arn
   }
 }
 
 resource "aws_security_group" "http-https-access" {
   name   = "http-https-sg"
-  vpc_id = var.project-vpc
+  vpc_id = var.vpc
 
   ingress {
     description = "Allow HTTP from anywhere"

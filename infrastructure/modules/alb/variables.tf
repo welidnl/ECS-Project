@@ -4,7 +4,7 @@ variable "project-name" {
   description = "Name of the project used to tag resources"
 }
 
-variable "project-vpc" {
+variable "vpc" {
   type = string
 }
 

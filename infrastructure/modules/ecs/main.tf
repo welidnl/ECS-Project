@@ -1,9 +1,9 @@
-resource "aws_ecs_cluster" "project-cluster" {
+resource "aws_ecs_cluster" "cluster" {
   name = "${var.project-name}-cluster"
 }
 
-resource "aws_ecs_cluster_capacity_providers" "project-cluster-cp" {
-  cluster_name = aws_ecs_cluster.project-cluster.name
+resource "aws_ecs_cluster_capacity_providers" "cluster-cp" {
+  cluster_name = aws_ecs_cluster.cluster.name
 
   capacity_providers = ["FARGATE"]
 }

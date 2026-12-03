@@ -1,4 +1,4 @@
-resource "aws_ecr_repository" "project-ecr" {
+resource "aws_ecr_repository" "ecr" {
   name                 = "${var.project-name}-ecr"
   image_tag_mutability = "MUTABLE"
 
