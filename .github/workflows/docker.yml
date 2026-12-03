@@ -39,9 +39,7 @@ jobs:
           uses: aws-actions/configure-aws-credentials@v4
           with:
             role-to-assume: arn:aws:iam::456203800611:role/ecs-project-github-actions
-            aws-region: 
-          env: 
-            TF_VAR_region: ${{vars.REGION}}
+            aws-region: ${{vars.REGION}}
 
         - name: Build image
           run: docker build -t ${{ vars.ECR_REPOSITORY }}:${{ github.sha }} -f docker/Dockerfile .
