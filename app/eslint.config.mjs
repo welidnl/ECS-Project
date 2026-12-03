@@ -3,6 +3,37 @@ import globals from "globals";
 import { defineConfig } from "eslint/config";
 
 export default defineConfig([
-  { files: ["**/*.{js,mjs,cjs}"], plugins: { js }, extends: ["js/recommended"], languageOptions: { globals: globals.browser } },
-  { files: ["**/*.js"], languageOptions: { sourceType: "script" } },
+  { ignores: ["resources/**"] },
+  {
+    files: ["**/*.{js,mjs,cjs}"],
+    plugins: { js },
+    extends: ["js/recommended"],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        Vue: "readonly",
+        M: "readonly",
+        stamboom: "readonly",
+        hpccWasm: "readonly",
+      },
+    },
+  },
+  {
+    files: ["**/*.js"],
+    ignores: ["tests/**"],
+    languageOptions: { sourceType: "script" },
+    rules: {
+      "no-unused-vars": ["error", { vars: "local" }],
+    },
+  },
+  {
+    files: ["tests/**"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+        ...globals.jest,
+      },
+    },
+  },
 ]);
