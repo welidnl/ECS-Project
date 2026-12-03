@@ -1,0 +1,49 @@
+name: ECR image push
+
+on:
+  push:
+    branches: [main]
+    paths:
+    - "docker/**"
+  pull_request:
+    branches: [main]
+    paths:
+    - "docker/**"
+  workflow_dispatch:
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+        - name: Checkout code
+          uses: actions/checkout@v7
+
+        - name: setup node
+          uses: actions/setup-node@v4
+          with:
+            node-version: 20
+
+        - name: Install dependencies
+          run: npm ci
+
+        - name: Run ESLint
+          run: npx eslint . --ext .js,.jsx,.ts,.tsx
+
+        - name: Configure AWS credentials
+          uses: aws-actions/configure-aws-credentials@v4
+          with:
+            role-to-assume: arn:aws:iam::456203800611:role/ecs-project-github-actions
+            aws-region: 
+          env: 
+            TF_VAR_region: ${{vars.REGION}}
+
+        - name: Build image
+          run: docker build -t ${{ vars.ECR_REPOSITORY }}:${{ github.sha }} -f docker/Dockerfile .
+
+        - name: Push to ECR
+          id: ecr
+          uses: jwalton/gh-ecr-push@v2
+          with:
+           region: ${{ vars.REGION }}
+           image: ${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
