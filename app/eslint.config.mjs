@@ -11,6 +11,8 @@ export default defineConfig([
     languageOptions: {
       globals: {
         ...globals.browser,
+        Gedcom: "readonly",
+        tags: "writable",        // <-- added
         Vue: "readonly",
         M: "readonly",
         stamboom: "readonly",
@@ -23,7 +25,13 @@ export default defineConfig([
     ignores: ["tests/**"],
     languageOptions: { sourceType: "script" },
     rules: {
-      "no-unused-vars": ["error", { vars: "local" }],
+      "no-unused-vars": [
+        "error",
+        {
+          vars: "local",
+          argsIgnorePattern: "^_",   // <-- added
+        },
+      ],
     },
   },
   {
