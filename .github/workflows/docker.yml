@@ -1,15 +1,18 @@
-name: ECR image push
+name: ECR image workflow
 
 on:
   push:
     branches: [main]
     paths:
+    - "app/**"    
     - "docker/**"
-  pull_request:
-    branches: [main]
-    paths:
-    - "docker/**"
+    - "nginx.conf"
+  
   workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
     build:
@@ -25,10 +28,12 @@ jobs:
             node-version: 20
 
         - name: Install dependencies
+          working-directory: app
           run: npm ci
 
         - name: Run ESLint
-          run: npx eslint . --ext .js,.jsx,.ts,.tsx
+          working-directory: app
+          run: npx eslint . 
 
         - name: Configure AWS credentials
           uses: aws-actions/configure-aws-credentials@v4

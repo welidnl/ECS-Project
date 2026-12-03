@@ -1,4 +1,4 @@
-name: Terraform CI
+name: Infra build workflow
 
 on:
  push:
