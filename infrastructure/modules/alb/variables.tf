@@ -4,7 +4,7 @@ variable "project-name" {
   description = "Name of the project used to tag resources"
 }
 
-variable "vpc" {
+variable "vpc_id" {
   type = string
 }
 
@@ -17,5 +17,9 @@ variable "subnet2-id" {
 }
 
 variable "aws_acm_certificate" {
+  type = string
+}
+
+variable "app-sg" {
   type = string
 }

@@ -10,9 +10,9 @@ resource "aws_lb" "application-lb" {
 
 resource "aws_lb_target_group" "target-group" {
   name        = "${var.project-name}-tg"
-  port        = 80
+  port        = 8080
   protocol    = "HTTP"
-  vpc_id      = var.vpc
+  vpc_id      = var.vpc_id
   target_type = "ip"
 }
 
@@ -21,6 +21,10 @@ resource "aws_lb_listener" "http" {
   port              = "80"
   protocol          = "HTTP"
   certificate_arn   = var.aws_acm_certificate
+
+  tags = {
+    name = "${var.project-name}-http-listener"
+  }
 
   default_action {
     type             = "forward"
@@ -34,15 +38,19 @@ resource "aws_lb_listener" "https" {
   protocol          = "HTTPS"
   certificate_arn   = var.aws_acm_certificate
 
+  tags = {
+    name = "${var.project-name}-https-listener"
+  }
+
   default_action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.target-group.arn
   }
 }
 
-resource "aws_security_group" "http-https-access" {
-  name   = "http-https-sg"
-  vpc_id = var.vpc
+resource "aws_security_group" "alb-sg" {
+  name   = "alb-sg"
+  vpc_id = var.vpc_id
 
   ingress {
     description = "Allow HTTP from anywhere"
@@ -61,11 +69,12 @@ resource "aws_security_group" "http-https-access" {
   }
 
   egress {
-    description = "All outbound authorised"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    description     = "Forward to app on 8080"
+    from_port       = 8080
+    to_port         = 8080
+    protocol        = "-1"
+    cidr_blocks     = ["0.0.0.0/0"]
+    security_groups = [var.app-sg]
   }
 }
 

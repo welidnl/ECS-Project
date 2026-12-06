@@ -22,3 +22,7 @@ variable "image_tag" {
 variable "ecr_repository_url" {
   type = string
 }
+
+variable "vpc_id" {
+  type = string
+}

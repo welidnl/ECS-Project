@@ -28,6 +28,10 @@ resource "aws_subnet" "public-subnet2" {
 
 resource "aws_internet_gateway" "internet-gw" {
   vpc_id = aws_vpc.vpc.id
+
+  tags = {
+    name = "${var.project-name}-igw"
+  }
 }
 
 resource "aws_route_table" "route-table" {
