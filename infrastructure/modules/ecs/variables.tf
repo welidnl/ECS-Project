@@ -26,3 +26,7 @@ variable "ecr_repository_url" {
 variable "vpc_id" {
   type = string
 }
+
+variable "alb-sg" {
+  type = string
+}
