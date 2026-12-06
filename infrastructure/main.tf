@@ -4,6 +4,7 @@ module "ecr" {
 
 module "ecs" {
   source             = "./modules/ecs"
+  vpc_id             = module.vpc.vpc_id
   execution_role_arn = module.iam.aws_execution_role
   aws_ecr_repository = module.ecr.aws_ecr_repository.repository_url
   ecr_repository_url = module.ecr.ecr_repository_url
@@ -19,7 +20,8 @@ module "vpc" {
 
 module "alb" {
   source              = "./modules/alb"
-  vpc                 = module.vpc.vpc_id
+  app-sg              = module.ecs.app-sg
+  vpc_id              = module.vpc.vpc_id
   subnet1-id          = module.vpc.subnet1-id
   subnet2-id          = module.vpc.subnet2-id
   aws_acm_certificate = module.domain.aws_acm_certificate
