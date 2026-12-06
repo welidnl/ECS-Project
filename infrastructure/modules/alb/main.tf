@@ -2,7 +2,7 @@ resource "aws_lb" "application-lb" {
   name               = "${var.project-name}-alb"
   internal           = false
   load_balancer_type = "application"
-  security_groups    = [aws_security_group.http-https-access.id]
+  security_groups    = [aws_security_group.alb-sg.id]
   subnets            = [var.subnet1-id, var.subnet2-id]
 
   enable_deletion_protection = false
