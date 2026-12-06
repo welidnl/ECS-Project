@@ -12,14 +12,6 @@ resource "aws_security_group" "app-sg" {
   name   = "app-sg"
   vpc_id = var.vpc_id
 
-  ingress {
-    description     = "Allow 8080 from the ALB only"
-    from_port       = 8080
-    to_port         = 8080
-    protocol        = "tcp"
-    security_groups = [var.alb-sg]
-  }
-
   egress {
     description = "All outbound"
     from_port   = 0
@@ -27,6 +19,22 @@ resource "aws_security_group" "app-sg" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
+  security_group_id            = aws_security_group.app-sg.id
+  from_port                    = 8080
+  to_port                      = 8080
+  ip_protocol                  = "tcp"
+  referenced_security_group_id = var.alb-sg
+}
+
+resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+  security_group_id            = var.alb-sg
+  from_port                    = 8080
+  to_port                      = 8080
+  ip_protocol                  = "tcp"
+  referenced_security_group_id = aws_security_group.app-sg.id
 }
 
 resource "aws_ecs_task_definition" "project-task-definition" {

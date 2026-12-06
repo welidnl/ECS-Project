@@ -68,14 +68,6 @@ resource "aws_security_group" "alb-sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  egress {
-    description     = "Forward to app on 8080"
-    from_port       = 8080
-    to_port         = 8080
-    protocol        = "-1"
-    cidr_blocks     = ["0.0.0.0/0"]
-    security_groups = [var.app-sg]
-  }
 }
 
 

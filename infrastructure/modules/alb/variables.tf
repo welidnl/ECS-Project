@@ -20,6 +20,3 @@ variable "aws_acm_certificate" {
   type = string
 }
 
-variable "app-sg" {
-  type = string
-}
