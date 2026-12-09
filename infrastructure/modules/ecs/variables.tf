@@ -14,11 +14,6 @@ variable "execution_role_arn" {
   description = "ARN of the ECS task execution role"
 }
 
-variable "image_tag" {
-  type    = string
-  default = "latest"
-}
-
 variable "ecr_repository_url" {
   type = string
 }

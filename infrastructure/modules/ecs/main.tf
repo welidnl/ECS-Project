@@ -57,7 +57,7 @@ resource "aws_ecs_task_definition" "project-task-definition" {
   container_definitions = jsonencode([
     {
       name      = "genea-app"
-      image     = "${var.ecr_repository_url}:${var.image_tag}"
+      image     = "${var.ecr_repository_url}:latest"
       essential = true
       portMappings = [
         {

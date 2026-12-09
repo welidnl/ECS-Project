@@ -48,11 +48,22 @@ jobs:
             aws-region: ${{vars.REGION}}
 
         - name: Build image
-          run: docker build -t ${{ vars.ECR_REPOSITORY }}:${{ github.sha }} -f docker/Dockerfile .
+          run: |
+           docker build \
+           -t ${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+           -t ${{ vars.ECR_REPOSITORY }}:latest \
+           -f docker/Dockerfile .
 
-        - name: Push to ECR
+        - name: Push SHA to ECR
           id: ecr
           uses: jwalton/gh-ecr-push@v2
           with:
            region: ${{ vars.REGION }}
-           image: ${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+           image: "${{ vars.ECR_REPOSITORY }}:${{ github.sha }}"
+
+        - name: Push latest to ECR
+          id: ecr2
+          uses: jwalton/gh-ecr-push@v2
+          with:
+           region: ${{ vars.REGION }}
+           image: "${{ vars.ECR_REPOSITORY }}:latest"
