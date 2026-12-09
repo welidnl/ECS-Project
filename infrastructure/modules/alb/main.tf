@@ -20,7 +20,6 @@ resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.application-lb.arn
   port              = "80"
   protocol          = "HTTP"
-  certificate_arn   = var.aws_acm_certificate
 
   tags = {
     name = "${var.project-name}-http-listener"
