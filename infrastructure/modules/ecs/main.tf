@@ -26,11 +26,11 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   from_port                    = 8080
   to_port                      = 8080
   ip_protocol                  = "tcp"
-  referenced_security_group_id = var.alb-sg
+  referenced_security_group_id = var.alb-sg-id
 }
 
 resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
-  security_group_id            = var.alb-sg
+  security_group_id            = var.alb-sg-id
   from_port                    = 8080
   to_port                      = 8080
   ip_protocol                  = "tcp"
@@ -63,7 +63,7 @@ resource "aws_ecs_task_definition" "project-task-definition" {
         {
           containerPort = 8080
           protocol      = "tcp"
-          appProtocol   = "HTTP"
+          appProtocol   = "http"
         }
 
       ]

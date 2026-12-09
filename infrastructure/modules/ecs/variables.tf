@@ -27,6 +27,6 @@ variable "vpc_id" {
   type = string
 }
 
-variable "alb-sg" {
+variable "alb-sg-id" {
   type = string
 }

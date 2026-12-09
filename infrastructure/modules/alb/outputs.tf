@@ -10,6 +10,6 @@ output "alb_zone_id" {
   value = aws_lb.application-lb.zone_id
 }
 
-output "alb-sg" {
-  value = aws_security_group.alb-sg
+output "alb-sg-id" {
+  value = aws_security_group.alb-sg.id
 }
