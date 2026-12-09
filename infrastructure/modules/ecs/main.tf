@@ -71,10 +71,11 @@ resource "aws_ecs_task_definition" "project-task-definition" {
   ])
 }
 
-resource "aws_ecs_service" "mongo" {
+resource "aws_ecs_service" "app-service" {
   name            = "${var.project-name}-service"
   cluster         = aws_ecs_cluster.cluster.id
   task_definition = aws_ecs_task_definition.project-task-definition.arn
+  launch_type     = "FARGATE"
   desired_count   = 1
 
 
