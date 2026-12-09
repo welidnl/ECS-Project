@@ -13,3 +13,7 @@ output "alb_zone_id" {
 output "alb-sg-id" {
   value = aws_security_group.alb-sg.id
 }
+
+output "target-group-arn" {
+  value = aws_lb_target_group.target-group.arn
+}

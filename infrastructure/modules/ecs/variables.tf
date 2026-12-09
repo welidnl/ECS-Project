@@ -30,3 +30,15 @@ variable "vpc_id" {
 variable "alb-sg-id" {
   type = string
 }
+
+variable "subnet1-id" {
+  type = string
+}
+
+variable "subnet2-id" {
+  type = string
+}
+
+variable "target-group-arn" {
+  type = string
+}

@@ -70,3 +70,25 @@ resource "aws_ecs_task_definition" "project-task-definition" {
     }
   ])
 }
+
+resource "aws_ecs_service" "mongo" {
+  name            = "${var.project-name}-service"
+  cluster         = aws_ecs_cluster.cluster.id
+  task_definition = aws_ecs_task_definition.project-task-definition.arn
+  desired_count   = 1
+
+
+  network_configuration {
+    subnets          = [var.subnet1-id, var.subnet2-id]
+    security_groups  = [aws_security_group.app-sg.id]
+    assign_public_ip = true
+  }
+
+  load_balancer {
+    target_group_arn = var.target-group-arn
+    container_name   = "genea-app"
+    container_port   = 8080
+  }
+
+}
+
