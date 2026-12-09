@@ -5,7 +5,7 @@ module "ecr" {
 module "ecs" {
   source             = "./modules/ecs"
   vpc_id             = module.vpc.vpc_id
-  alb-sg-id          = module.alb.alb-sg.name
+  alb-sg-id          = module.alb.alb-sg-id
   execution_role_arn = module.iam.aws_execution_role
   aws_ecr_repository = module.ecr.aws_ecr_repository.repository_url
   ecr_repository_url = module.ecr.ecr_repository_url
