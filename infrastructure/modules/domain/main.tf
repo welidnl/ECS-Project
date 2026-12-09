@@ -1,5 +1,5 @@
 resource "aws_acm_certificate" "acm-certificate" {
-  domain_name       = var.domain_name
+  domain_name       = "tm.${var.domain_name}"
   validation_method = "DNS"
 
 }
