@@ -49,10 +49,7 @@ jobs:
 
         - name: Build image
           run: |
-           docker build \
-           -t ${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
-           -t ${{ vars.ECR_REPOSITORY }}:latest \
-           -f docker/Dockerfile .
+           docker build -t ${{ vars.ECR_REPOSITORY }}:${{ github.sha }} -t ${{ vars.ECR_REPOSITORY }}:latest \ -f docker/Dockerfile .
 
         - name: Push SHA to ECR
           id: ecr
