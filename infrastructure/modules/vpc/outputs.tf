@@ -10,6 +10,6 @@ output "subnet2-id" {
   value = aws_subnet.public-subnet2.id
 }
 
-output "private_subnet1_id" {
-  value = aws_subnet.private-subnet1.id
+output "private-subnet-id" {
+  value = aws_subnet.private-subnet.id
 }

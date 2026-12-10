@@ -15,6 +15,13 @@ resource "aws_lb_target_group" "target-group" {
   vpc_id      = var.vpc_id
   target_type = "ip"
 
+  health_check {
+    path                = "/"
+    matcher             = "200"
+    interval            = 30
+    healthy_threshold   = 2
+    unhealthy_threshold = 3
+  }
 }
 
 resource "aws_lb_listener" "http" {

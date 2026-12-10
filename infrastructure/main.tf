@@ -4,8 +4,7 @@ module "ecr" {
 
 module "ecs" {
   source             = "./modules/ecs"
-  subnet1-id         = module.vpc.subnet1-id
-  subnet2-id         = module.vpc.subnet2-id
+  private-subnet-id  = module.vpc.private-subnet-id
   target-group-arn   = module.alb.target-group-arn
   vpc_id             = module.vpc.vpc_id
   alb-sg-id          = module.alb.alb-sg-id

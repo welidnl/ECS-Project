@@ -57,7 +57,7 @@ resource "aws_route_table_association" "rt_subnet2_assoc" {
   route_table_id = aws_route_table.route-table.id
 }
 
-resource "aws_subnet" "private-subnet1" {
+resource "aws_subnet" "private-subnet" {
   vpc_id            = aws_vpc.vpc.id
   cidr_block        = var.private-subnet-cidr_block
   availability_zone = "eu-west-2a"
@@ -77,7 +77,7 @@ resource "aws_eip" "nat-eip" {
 
 resource "aws_nat_gateway" "nat-gw" {
   allocation_id = aws_eip.nat-eip.id
-  subnet_id     = aws_subnet.public-subnet.id
+  subnet_id     = aws_subnet.public-subnet1.id
 
   tags = {
     Name = "${var.project-name}-nat"
