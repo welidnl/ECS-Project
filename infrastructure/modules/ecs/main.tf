@@ -37,6 +37,15 @@ resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
   referenced_security_group_id = aws_security_group.app-sg.id
 }
 
+resource "aws_cloudwatch_log_group" "app" {
+  name              = "/ecs/${var.project-name}"
+  retention_in_days = 30
+
+  tags = {
+    Name = "${var.project-name}-logs"
+  }
+}
+
 resource "aws_ecs_task_definition" "project-task-definition" {
   family                   = "my-task"
   requires_compatibilities = ["FARGATE"]
@@ -67,6 +76,15 @@ resource "aws_ecs_task_definition" "project-task-definition" {
         }
 
       ]
+
+      logConfiguration = {
+        logDriver = "awslogs"
+        options = {
+          awslogs-group         = aws_cloudwatch_log_group.app.name
+          awslogs-region        = var.region
+          awslogs-stream-prefix = "ecs"
+        }
+      }
     }
   ])
 }
@@ -82,7 +100,7 @@ resource "aws_ecs_service" "app-service" {
   network_configuration {
     subnets          = [var.private-subnet-id]
     security_groups  = [aws_security_group.app-sg.id]
-    assign_public_ip = true
+    assign_public_ip = false
   }
 
   load_balancer {

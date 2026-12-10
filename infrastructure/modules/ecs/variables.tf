@@ -4,6 +4,10 @@ variable "project-name" {
   description = "Name of the project used to tag resources"
 }
 
+variable "region" {
+  type = string
+}
+
 variable "aws_ecr_repository" {
   type        = string
   description = "Defining the ECR"
