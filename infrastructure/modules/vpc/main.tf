@@ -57,5 +57,51 @@ resource "aws_route_table_association" "rt_subnet2_assoc" {
   route_table_id = aws_route_table.route-table.id
 }
 
+resource "aws_subnet" "private-subnet1" {
+  vpc_id            = aws_vpc.vpc.id
+  cidr_block        = var.private-subnet-cidr_block
+  availability_zone = "eu-west-2a"
+
+  tags = {
+    Name = "${var.project-name}-private-subnet"
+  }
+}
+
+resource "aws_eip" "nat-eip" {
+  domain = "vpc"
+
+  tags = {
+    Name = "${var.project-name}-nat-eip"
+  }
+}
+
+resource "aws_nat_gateway" "nat-gw" {
+  allocation_id = aws_eip.nat-eip.id
+  subnet_id     = aws_subnet.public-subnet.id
+
+  tags = {
+    Name = "${var.project-name}-nat"
+  }
+
+  depends_on = [aws_internet_gateway.internet-gw]
+}
+
+resource "aws_route_table" "private-route-table" {
+  vpc_id = aws_vpc.vpc.id
+
+  route {
+    cidr_block     = var.rt-cidr_block
+    nat_gateway_id = aws_nat_gateway.nat-gw.id
+  }
+
+  tags = {
+    Name = "${var.project-name}-private-rt"
+  }
+}
+
+resource "aws_route_table_association" "rt_private_subnet1_assoc" {
+  subnet_id      = aws_subnet.private-subnet.id
+  route_table_id = aws_route_table.private-route-table.id
+}
 
 

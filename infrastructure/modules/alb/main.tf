@@ -14,6 +14,7 @@ resource "aws_lb_target_group" "target-group" {
   protocol    = "HTTP"
   vpc_id      = var.vpc_id
   target_type = "ip"
+
 }
 
 resource "aws_lb_listener" "http" {
@@ -26,8 +27,12 @@ resource "aws_lb_listener" "http" {
   }
 
   default_action {
-    type             = "forward"
-    target_group_arn = aws_lb_target_group.target-group.arn
+    type = "redirect"
+    redirect {
+      port        = "443"
+      protocol    = "HTTPS"
+      status_code = "HTTP_301"
+    }
   }
 }
 

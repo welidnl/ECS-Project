@@ -19,6 +19,11 @@ variable "subnet2-cidr_block" {
   default = "10.0.1.0/24"
 }
 
+variable "private-subnet-cidr_block" {
+  type    = string
+  default = "10.0.2.0/24"
+}
+
 variable "rt-cidr_block" {
   type    = string
   default = "0.0.0.0/0"

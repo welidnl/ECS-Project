@@ -26,11 +26,7 @@ variable "alb-sg-id" {
   type = string
 }
 
-variable "subnet1-id" {
-  type = string
-}
-
-variable "subnet2-id" {
+variable "private-subnet-id" {
   type = string
 }
 

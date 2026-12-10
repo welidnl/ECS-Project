@@ -80,7 +80,7 @@ resource "aws_ecs_service" "app-service" {
 
 
   network_configuration {
-    subnets          = [var.subnet1-id, var.subnet2-id]
+    subnets          = [var.private-subnet-id]
     security_groups  = [aws_security_group.app-sg.id]
     assign_public_ip = true
   }
