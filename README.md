@@ -12,10 +12,8 @@ Hosting the [Genea](https://github.com/genea-app/genea-app) app (a static, brows
 - [How it works](#how-it-works)
 - [CI/CD](#cicd)
 - [Repo structure](#repo-structure)
-- [Prerequisites](#prerequisites)
 - [Setup](#setup)
 - [Teardown](#teardown)
-- [Design decisions](#design-decisions)
 - [Tech stack](#tech-stack)
 
 ## Architecture
