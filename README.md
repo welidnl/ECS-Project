@@ -81,6 +81,8 @@ terraform init
 terraform apply
 ```
 
+![ECS service with running tasks](docs/Images/ecs-project-running-service.png)
+
 ## Teardown
 
 Run the **Destroy infra workflow** from the Actions tab, or `terraform destroy` locally.
