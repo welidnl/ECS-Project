@@ -39,8 +39,8 @@ Hosting the [Genea](https://github.com/genea-app/genea-app) app (a static, brows
 ├── docs/Images/         # diagrams, screenshots
 ├── infrastructure/
 │   ├── bootstrap/
-|        ├── main.tf     # 
-│        ├── provider.tf #
+|        ├── main.tf     # Creates the GitHub Actions OIDC role and its permissions
+│        ├── provider.tf 
 │   ├── modules/         
 |        ├── alb/        # Application Load Balancer, target group, listeners
 │        ├── domain/     # [Route 53 record + ACM certificate]
