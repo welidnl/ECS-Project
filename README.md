@@ -4,7 +4,7 @@ Hosting the [Genea](https://github.com/genea-app/genea-app) app (a static, brows
 
 **Live at:** [tm.welidnl.com]
 
-![live app screenshot:](docs/images/ecs-project-webpage-access.png) 
+![live app screenshot:](docs/Images/ecs-project-webpage-access.png) 
 
 ## Contents
 
@@ -20,7 +20,7 @@ Hosting the [Genea](https://github.com/genea-app/genea-app) app (a static, brows
 
 ## Architecture
 
-![Architecture diagram](docs/Images/ecs-project-architecture.drawio.png.png)
+![Architecture diagram](docs/Images/ecs-project-architecture.drawio.png)
 
 
 ## How it works
