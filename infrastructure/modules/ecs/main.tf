@@ -98,7 +98,7 @@ resource "aws_ecs_service" "app-service" {
 
 
   network_configuration {
-    subnets          = [var.private-subnet-id]
+    subnets          = [var.private-subnet-id, var.private-subnet2-id]
     security_groups  = [aws_security_group.app-sg.id]
     assign_public_ip = false
   }

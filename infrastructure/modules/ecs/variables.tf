@@ -34,6 +34,10 @@ variable "private-subnet-id" {
   type = string
 }
 
+variable "private-subnet2-id" {
+  type = string
+}
+
 variable "target-group-arn" {
   type = string
 }

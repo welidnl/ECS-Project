@@ -6,6 +6,7 @@ module "ecs" {
   source             = "./modules/ecs"
   region             = var.region
   private-subnet-id  = module.vpc.private-subnet-id
+  private-subnet2-id = module.vpc.private-subnet2-id
   target-group-arn   = module.alb.target-group-arn
   vpc_id             = module.vpc.vpc_id
   alb-sg-id          = module.alb.alb-sg-id
